@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenSTAR Investor Profile Questionnaire</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #121826;
+    --text: #e6edf7;
+    --muted: #a7b1c2;
+    --accent: #6aa5ff;
+    --accent-2: #7ee7c8;
+    --border: #1f2a44;
+    --focus: #99c2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 800px at 20% 0%, #0e1422, #0b0f17);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .logo {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center;
+    color: #0b1130;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 40px rgba(106,165,255,0.25);
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .card {
+    background: rgba(18, 24, 38, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+  }
+  p.lead {
+    color: var(--muted);
+    margin: 6px 0 18px;
+  }
+  fieldset {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  legend {
+    padding: 0 8px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 8px;
+    border-radius: 10px;
+  }
+  .option:hover {
+    background: rgba(106,165,255,0.06);
+  }
+  label { cursor: pointer; }
+  input[type="radio"] {
+    accent-color: var(--accent);
+    width: 18px; height: 18px;
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 12px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  button {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #1a2236, #12192b);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+  button:hover {
+    border-color: var(--focus);
+    box-shadow: 0 8px 28px rgba(153,194,255,0.18);
+  }
+  button:active { transform: translateY(1px); }
+  .primary { background: linear-gradient(180deg, #2552a6, #1a3c7a); }
+  .muted { background: #151c2c; }
+  .summary {
+    margin-top: 18px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: none;
+  }
+  .summary h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--accent-2);
+  }
+  .footer {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  a.link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { animation: pop .35s ease both; }
+    @keyframes pop {
+      from { transform: translateY(6px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">OS</div>
+      <div>
+        <h1>OpenSTAR Investor Profile Questionnaire</h1>
+        <p class="lead">Please select one option for each question. Your responses help us tailor suitable strategies for you.</p>
+      </div>
+    </header>
+
+    <form id="questionnaire" class="card" aria-describedby="helper">
+      <fieldset>
+        <legend>1. How would you describe your investing experience?</legend>
+        <div class="option">
+          <input type="radio" id="q1a" name="q1" value="A. Just starting to learn" required />
+          <label for="q1a">A. Just starting to learn</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q1b" name="q1" value="B. Have only purchased bank wealth management products" />
+          <label for="q1b">B. Have only purchased bank wealth management products</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q1c" name="q1" value="C. Have purchased financial products such as bonds and insurance" />
+          <label for="q1c">C. Have purchased financial products such as bonds and insurance</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q1d" name="q1" value="D. Have traded products such as stocks and mutual funds" />
+          <label for="q1d">D. Have traded products such as stocks and mutual funds</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q1e" name="q1" value="E. Have traded products such as warrants, futures, or options" />
+          <label for="q1e">E. Have traded products such as warrants, futures, or options</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. What is your planned investment horizon?</legend>
+        <div class="option">
+          <input type="radio" id="q2a" name="q2" value="A. Less than 1 year" required />
+          <label for="q2a">A. Less than 1 year</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q2b" name="q2" value="B. 1 to 2 years" />
+          <label for="q2b">B. 1 to 2 years</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q2c" name="q2" value="C. 2 to 3 years" />
+          <label for="q2c">C. 2 to 3 years</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q2d" name="q2" value="D. 3 to 5 years" />
+          <label for="q2d">D. 3 to 5 years</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q2e" name="q2" value="E. Over 5 years" />
+          <label for="q2e">E. Over 5 years</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. What is the maximum investment loss you believe you can tolerate?</legend>
+        <div class="option">
+          <input type="radio" id="q3a" name="q3" value="A. Within 10 percent" required />
+          <label for="q3a">A. Within 10 percent</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q3b" name="q3" value="B. 10 percent to 20 percent" />
+          <label for="q3b">B. 10 percent to 20 percent</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q3c" name="q3" value="C. 20 percent to 30 percent" />
+          <label for="q3c">C. 20 percent to 30 percent</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q3d" name="q3" value="D. 30 percent to 50 percent" />
+          <label for="q3d">D. 30 percent to 50 percent</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q3e" name="q3" value="E. Over 50 percent" />
+          <label for="q3e">E. Over 50 percent</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. What is your primary reason for contacting us?</legend>
+        <div class="option">
+          <input type="radio" id="q4a" name="q4" value="A. Capital appreciation" required />
+          <label for="q4a">A. Capital appreciation</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q4b" name="q4" value="B. Capital preservation" />
+          <label for="q4b">B. Capital preservation</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="q4c" name="q4" value="C. Additional income" />
+          <label for="q4c">C. Additional income</label>
+        </div>
+      </fieldset>
+
+      <div class="controls">
+        <button type="submit" class="primary">Submit</button>
+        <button type="button" class="muted" id="copy">Copy Summary</button>
+        <button type="reset" class="muted">Reset</button>
+      </div>
+
+      <div id="summary" class="summary" role="region" aria-live="polite">
+        <h3>Your selections</h3>
+        <pre id="summaryText" style="white-space:pre-wrap; margin: 0;"></pre>
+      </div>
+
+      <p id="helper" class="footer">
+        Your responses are confidential and used only to provide suitable services. This is not investment advice.
+      </p>
+    </form>
+  </div>
+
+<script>
+  const form = document.getElementById('questionnaire');
+  const summary = document.getElementById('summary');
+  const summaryText = document.getElementById('summaryText');
+  const copyBtn = document.getElementById('copy');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    const answers = {
+      q1: data.get('q1'),
+      q2: data.get('q2'),
+      q3: data.get('q3'),
+      q4: data.get('q4'),
+      timestamp: new Date().toISOString()
+    };
+    const lines = [
+      "1. Investing experience: " + (answers.q1 || ""),
+      "2. Planned investment horizon: " + (answers.q2 || ""),
+      "3. Maximum tolerable loss: " + (answers.q3 || ""),
+      "4. Primary reason for contacting us: " + (answers.q4 || ""),
+      "Submitted at: " + answers.timestamp
+    ];
+    summaryText.textContent = lines.join("\n");
+    summary.style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  copyBtn.addEventListener('click', async function() {
+    const text = summaryText.textContent.trim();
+    if (!text) {
+      alert('Please submit the form first to generate a summary.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => copyBtn.textContent = 'Copy Summary', 1500);
+    } catch (err) {
+      alert('Copy failed, please select and copy manually.');
+    }
+  });
+</script>
+</body>
+</html>
